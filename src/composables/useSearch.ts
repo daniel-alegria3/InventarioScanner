@@ -7,12 +7,15 @@ export function useSearch() {
   const search_results = ref([] as Producto[]);
 
   const search_query = async () => {
+    console.log("Ejecutando búsqueda con:", search_text.value);
     if (search_text.value.trim() === "") {
-      search_results.value = []; // Clear search_results if search is empty
+      search_results.value = [];
+      console.log("Búsqueda vacía, limpiando resultados.");
       return;
     }
     search_results.value = await db.obtener_productos_por_texto(search_text.value);
-  };
+    console.log("Resultados obtenidos:", search_results.value);
+  };  
 
   // Run search when component mounts
   onMounted(search_query);

@@ -44,7 +44,7 @@ export class DatabaseService {
 
     async obtener_productos_por_texto(texto: string): Promise<Producto[]> {
         await this.db.open();
-        let texto_buscar = `%${texto}%`;
+        const texto_buscar = `%${texto}%`;
         const res = await this.db.query(`
             SELECT id, nombre, precio, unidad_medida, categorias, foto, cod_barra, stock
             FROM producto
